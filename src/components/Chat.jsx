@@ -24,7 +24,7 @@ export default function Chat() {
 
     await addDoc(collection(db, "messages"), {
       text,
-      user: "Jan",
+      user: auth.currentUser?.email?.split("@")[0] || "Bruger"
       createdAt: new Date()
     });
 

@@ -4,11 +4,14 @@ import Tasks from "./components/Tasks";
 import Meetings from "./components/Meetings";
 import Posts from "./components/Posts";
 import "./App.css";
+const [darkMode, setDarkMode] = useState(false);
 
 export default function App() {
   return (
     <div className="app">
-      <Sidebar />
+      <Sidebar <button onClick={() => setDarkMode(!darkMode)}>
+  🌙 Dark mode
+</button>>
       <div className="main">
         <div className="grid">
           <Chat />

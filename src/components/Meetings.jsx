@@ -1,4 +1,16 @@
 import { useState } from "react";
+import Calendar from "react-calendar";
+import "react-calendar/dist/Calendar.css";
+
+export default function Meetings() {
+  return (
+    <div className="card">
+      <h3>Møder</h3>
+
+      <Calendar />
+    </div>
+  );
+}
 
 export default function Meetings() {
   const [meetings, setMeetings] = useState([]);

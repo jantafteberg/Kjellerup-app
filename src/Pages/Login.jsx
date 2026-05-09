@@ -1,6 +1,29 @@
 import { useState, useEffect } from "react";
 import { sendSignInLinkToEmail, isSignInWithEmailLink, signInWithEmailLink } from "firebase/auth";
 import { auth } from "../firebase";
+import { signInWithPopup } from "firebase/auth";
+import { auth, provider } from "../firebase";
+
+const googleLogin = async () => {
+  try {
+    await signInWithPopup(auth, provider);
+  } catch (err) {
+    console.error(err);
+  }
+};
+const allowed = [
+  "jantafteberg@hotmail.com",
+  "fam.appel@hotmail.com",
+  "krog@sollien.dk",
+  "8620lokalråd@gmail.com",
+  "jesperscorner@gmail.com",
+  "ofuglbjerg@gmail.com"
+  "mettejensen1987@gmail.com"
+];
+
+if (!allowed.includes(user.email)) {
+  alert("Ingen adgang");
+}
 
 export default function Login() {
   const [email, setEmail] = useState("");
